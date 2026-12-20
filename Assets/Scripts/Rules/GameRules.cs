@@ -48,6 +48,7 @@ namespace WellWithinWell.Rules
             if (state.Result == MatchResult.InProgress && state.CountRegions(RegionResult.Open) == 0)
                 state.Result = MatchResult.Draw;
 
+            // 指定先の小盤が決着済みなら、次はどの未決着の小盤にも打てる。
             state.RequiredRegion = null;
             if (state.Result == MatchResult.InProgress)
             {

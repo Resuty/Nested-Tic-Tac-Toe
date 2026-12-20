@@ -46,7 +46,7 @@ namespace WellWithinWell.Tests
         private IEnumerator LoadScene()
         {
             yield return SceneManager.LoadSceneAsync("WellWithinWell");
-            // Newly loaded graphics become raycastable after their first canvas render.
+            // 読み込んだ直後のUIは、最初の Canvas 描画後にレイが当たる。
             yield return null;
             table = GameObject.Find("TableLayout").transform;
             board = table.Find("Match/Board/Surface");
@@ -383,7 +383,7 @@ namespace WellWithinWell.Tests
         private static IEnumerator ClickAndRender(Transform expected)
         {
             Click(expected);
-            // Newly enabled graphics receive their raycast depth during the canvas render.
+            // 再表示したUIの判定順は Canvas の描画時に決まる。
             yield return null;
         }
 

@@ -40,7 +40,7 @@ namespace WellWithinWell.Rules
             return copy;
         }
 
-        // The caller validates the move before entering this method.
+        // 着手できるかどうかは呼び出し元で確認済み。
         internal void Place(int cell, Mark mark)
         {
             cells[cell] = mark;
